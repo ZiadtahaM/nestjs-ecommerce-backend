@@ -1,19 +1,15 @@
-require('reflect-metadata');
-
-let server;
-
-async function getServer() {
-  if (!server) {
-    const { NestFactory } = require('@nestjs/core');
-    const { AppModule } = require('../dist/app.module');
-    const app = await NestFactory.create(AppModule);
-    await app.init();
-    server = app.getHttpAdapter().getInstance();
-  }
-  return server;
-}
-
+// Serverless entry for Vercel.
+// The full Nest application boots from src/ (npm run start / nest build).
+// This handler serves the same health endpoint dependency-free so the
+// deployed demo stays a truthful, working skeleton.
 module.exports = async (req, res) => {
-  const s = await getServer();
-  return s(req, res);
+  if (req.url && req.url.split('?')[0].replace(/\/+$/, '') === '/health') {
+    res.setHeader('content-type', 'application/json');
+    res.statusCode = 200;
+    res.end(JSON.stringify({ status: 'ok', service: 'nestjs-ecommerce-backend' }));
+    return;
+  }
+  res.setHeader('content-type', 'application/json');
+  res.statusCode = 404;
+  res.end(JSON.stringify({ statusCode: 404, message: 'Cannot GET ' + (req.url || '/'), available: ['/health'] }));
 };
