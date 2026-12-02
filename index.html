@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nestjs-ecommerce-backend</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>nestjs-ecommerce-backend</h1>
+<p class="desc">Enterprise modular E-Commerce REST API built with NestJS, TypeScript, JWT authen</p>
+
+<article><h1>E-commerce Backend with NestJS</h1>
+<p>This is a NestJS-based e-commerce backend application with authentication, user management, dashboard, and seller features.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Node.js (v14 or higher)</li>
+<li>MongoDB</li>
+<li>npm or yarn</li>
+</ul>
+<h2>Installation</h2>
+<ol>
+<li>Clone the repository</li>
+<li>Install dependencies:</li>
+</ol>
+<div class="highlight highlight-source-shell"><pre class="notranslate">npm install</pre></div>
+<ol start="3">
+<li>Configure environment variables:
+<ul>
+<li>Copy <code class="notranslate">.env.example</code> to <code class="notranslate">.env</code></li>
+<li>Update the MongoDB connection URI and JWT settings</li>
+</ul>
+</li>
+</ol>
+<h2>Database Setup</h2>
+<ol>
+<li>Make sure MongoDB is running on your system</li>
+<li>The application will automatically create the database when it first connects</li>
+</ol>
+<h2>Running the Application</h2>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> development with nodemon (recommended for development)</span>
+npm run dev
+
+<span class="pl-c"><span class="pl-c">#</span> standard start</span>
+npm run start
+
+<span class="pl-c"><span class="pl-c">#</span> production mode</span>
+npm run start:prod</pre></div>
+<h2>Project Structure</h2>
+<pre class="notranslate"><code class="notranslate">src/
+├── Auth/           # Authentication module
+├── common/         # Shared resources
+├── Dashboard/      # Admin dashboard
+│   └── Category/  # Category management
+├── DB/            # Database configuration
+│   └── Models/    # Mongoose schemas and models
+├── Seller/        # Seller module
+└── User/          # User module
+</code></pre>
+<h2>Features</h2>
+<ul>
+<li>Authentication with JWT</li>
+<li>User management</li>
+<li>Category management</li>
+<li>Seller management</li>
+<li>Dashboard analytics</li>
+<li>Database integration with MongoDB and Mongoose</li>
+<li>Hot reloading with Nodemon</li>
+</ul>
+<h2>API Documentation</h2>
+<p>The API documentation will be available at <code class="notranslate">/api</code> when the application is running (coming soon).</p>
+<h2>Testing</h2>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> unit tests</span>
+npm run <span class="pl-c1">test</span>
+
+<span class="pl-c"><span class="pl-c">#</span> e2e tests</span>
+npm run test:e2e
+
+<span class="pl-c"><span class="pl-c">#</span> test coverage</span>
+npm run test:cov</pre></div></article>
+<footer><a href="https://github.com/ZiadtahaM/nestjs-ecommerce-backend">View on GitHub</a></footer>
+</main></body></html>
