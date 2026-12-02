@@ -1,3 +1,5 @@
+require('reflect-metadata');
+
 let server;
 
 async function getServer() {
