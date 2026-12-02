@@ -1,5 +1,9 @@
 # E-commerce Backend with NestJS
 
+## Live Demo
+
+https://nestjs-ecommerce-backend-rho.vercel.app/health (API health check)
+
 This is a NestJS-based e-commerce backend application with authentication, user management, dashboard, and seller features.
 
 ## Prerequisites
