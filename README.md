@@ -1,84 +1,61 @@
-# E-commerce Backend with NestJS
+# NestJS e-commerce backend starter
 
-## Live Demo
+This repository is a NestJS starter for an e-commerce backend. It is a skeleton, and this file describes only what the code in it does today.
 
-https://nestjs-ecommerce-backend-rho.vercel.app/health (API health check)
+## What runs today
 
-This is a NestJS-based e-commerce backend application with authentication, user management, dashboard, and seller features.
+One route, nothing else:
 
-## Prerequisites
+- `GET /health` returns `{"status":"ok","service":"nestjs-ecommerce-backend"}`
 
-- Node.js (v14 or higher)
-- MongoDB
-- npm or yarn
+Live: https://nestjs-ecommerce-backend-rho.vercel.app/health
 
-## Installation
+`src/main.ts` boots Nest with a global `ValidationPipe` (`transform`, `whitelist`, `forbidNonWhitelisted`), optional CORS from `CORS_ORIGIN`, and a port. `src/app.module.ts` registers one controller, `src/app.controller.ts`, whose only route is the health check. `api/index.js` is a dependency-free Vercel handler that serves the same `/health` response so the deployed demo works without a build.
 
-1. Clone the repository
-2. Install dependencies:
+There is no authentication, no user, seller or category module, no dashboard, and no database model or migration in this tree.
+
+## Planned, not built
+
+The dependency list was chosen for the plan this starter came from. None of the following exists in the code yet:
+
+- JWT authentication and role guards
+- user, seller and category management
+- an admin dashboard
+- MongoDB or PostgreSQL models and migrations
+- image upload
+
+The packages for these (`@nestjs/jwt`, `passport-jwt`, `@nestjs/mongoose`, `typeorm`, `pg`, `cloudinary`) are installed but not wired into any module.
+
+## Running it
+
 ```bash
 npm install
+npm run start        # nest start
+npm run start:dev    # watch mode
+npm run build        # nest build
 ```
 
-3. Configure environment variables:
-   - Copy `.env.example` to `.env`
-   - Update the MongoDB connection URI and JWT settings
+No environment variables are required for the health route. `.env` support exists through `@nestjs/config` but nothing reads a key yet.
 
-## Database Setup
-
-1. Make sure MongoDB is running on your system
-2. The application will automatically create the database when it first connects
-
-## Running the Application
-
-```bash
-# development with nodemon (recommended for development)
-npm run dev
-
-# standard start
-npm run start
-
-# production mode
-npm run start:prod
-```
-
-## Project Structure
+## Project structure (actual)
 
 ```
 src/
-├── Auth/           # Authentication module
-├── common/         # Shared resources
-├── Dashboard/      # Admin dashboard
-│   └── Category/  # Category management
-├── DB/            # Database configuration
-│   └── Models/    # Mongoose schemas and models
-├── Seller/        # Seller module
-└── User/          # User module
+├── app.controller.ts        # GET /health only
+├── app.controller.spec.ts   # one unit test for that route
+├── app.module.ts            # registers AppController
+└── main.ts                  # ValidationPipe, CORS, port
+api/index.js                 # Vercel handler serving /health
 ```
-
-## Features
-
-- Authentication with JWT
-- User management
-- Category management
-- Seller management
-- Dashboard analytics
-- Database integration with MongoDB and Mongoose
-- Hot reloading with Nodemon
-
-## API Documentation
-
-The API documentation will be available at `/api` when the application is running (coming soon).
 
 ## Testing
 
 ```bash
-# unit tests
 npm run test
+```
 
-# e2e tests
-npm run test:e2e
+One spec file, `src/app.controller.spec.ts`, asserting the health payload. There are no end-to-end tests in the tree.
 
-# test coverage
-npm run test:cov
-``` 
+## API documentation
+
+There is none. The `/api` docs page mentioned in earlier versions of this file was never built.
